@@ -48,7 +48,7 @@ data "aws_ami" "al2023" {
 resource "aws_instance" "cmtr-sdlada1n-ec2" {
   ami                         = data.aws_ami.al2023.id
   instance_type               = "t3.micro"
-  key_name                    = aws_key_pair.cmtr-sdlada1n-keypair.key_name
+  key_name                    = aws_key_pair.ssh_key.key_name
   subnet_id                   = data.aws_subnet.selected.id
   vpc_security_group_ids      = [data.aws_security_group.existing.id]
   associate_public_ip_address = true
