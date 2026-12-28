@@ -78,27 +78,25 @@ resource "aws_security_group" "private_http_sg" {
   description = "Allow HTTP and ICMP access from public_http_sg"
   vpc_id      = data.aws_vpc.selected.id
 
+  ingress {
+    description     = "HTTP from public_http_sg"
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
+    security_groups = [aws_security_group.public_http_sg.id]
+  }
+
+  ingress {
+    description     = "ICMP from public_http_sg"
+    from_port       = -1
+    to_port         = -1
+    protocol        = "icmp"
+    security_groups = [aws_security_group.public_http_sg.id]
+  }
+
   tags = {
     Project = var.project_prefix
   }
-}
-
-resource "aws_security_group_rule" "private_http_from_public" {
-  type                     = "ingress"
-  from_port                = 80
-  to_port                  = 80
-  protocol                 = "tcp"
-  security_group_id        = aws_security_group.private_http_sg.id
-  source_security_group_id = aws_security_group.public_http_sg.id
-}
-
-resource "aws_security_group_rule" "private_icmp_from_public" {
-  type                     = "ingress"
-  from_port                = -1
-  to_port                  = -1
-  protocol                 = "icmp"
-  security_group_id        = aws_security_group.private_http_sg.id
-  source_security_group_id = aws_security_group.public_http_sg.id
 }
 
 
