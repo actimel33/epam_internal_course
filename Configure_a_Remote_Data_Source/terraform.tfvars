@@ -15,8 +15,8 @@ ami_filters = [
     filter_values = ["al2023-ami-2023.*-x86_64"]
   },
   {
-    filter_name   = "virtualization-type"
-    filter_values = ["hvm"]
+    filter_n = "virtualization-type"
+    filter_v = ["hvm"]
   }
 ]
 

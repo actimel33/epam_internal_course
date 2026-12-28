@@ -32,7 +32,7 @@ variable "ec2_tags" {
 variable "ami_filters" {
   description = "List of filters for AMI lookup"
   type = list(object({
-    filter_name   = string
-    filter_values = list(string)
+    filter_n = string
+    filter_v = list(string)
   }))
 }
