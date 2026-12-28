@@ -1,12 +1,12 @@
 data "aws_vpc" "selected" {
   filter {
-    name   = "tag:Name"
+    name   = var.tag_name_filter
     values = ["cmtr-sdlada1n-vpc"]
   }
 }
 
 resource "aws_security_group" "ssh_sg" {
-  name        = "cmtr-sdlada1n-ssh-sg"
+  name        = var.ssh_sg_name
   description = "Allow SSH access from allowed IP ranges"
   vpc_id      = data.aws_vpc.selected.id
 
@@ -35,12 +35,12 @@ resource "aws_security_group" "ssh_sg" {
   }
 
   tags = {
-    Project = var.tag_name
+    Project = var.project_prefix
   }
 }
 
 resource "aws_security_group" "public_http_sg" {
-  name        = "cmtr-sdlada1n-public-http-sg"
+  name        = var.public_http_sg_name
   description = "Allow HTTP and ICMP access from allowed IP ranges"
   vpc_id      = data.aws_vpc.selected.id
 
@@ -69,17 +69,17 @@ resource "aws_security_group" "public_http_sg" {
   }
 
   tags = {
-    Project = var.tag_name
+    Project = var.project_prefix
   }
 }
 
 resource "aws_security_group" "private_http_sg" {
-  name        = "cmtr-sdlada1n-public-http-sg"
+  name        = var.private_http_sg_name
   description = "Allow HTTP and ICMP access from public_http_sg"
   vpc_id      = data.aws_vpc.selected.id
 
   tags = {
-    Project = var.tag_name
+    Project = var.project_prefix
   }
 }
 
@@ -104,8 +104,8 @@ resource "aws_security_group_rule" "private_icmp_from_public" {
 
 data "aws_instance" "public" {
   filter {
-    name   = "tag:Name"
-    values = ["cmtr-sdlada1n-public-instance"]
+    name   = var.tag_name_filter
+    values = [var.public_ec2_name]
   }
 
   filter {
@@ -126,8 +126,8 @@ resource "aws_network_interface_sg_attachment" "http_to_pub_ec2_attachment" {
 
 data "aws_instance" "private" {
   filter {
-    name   = "tag:Name"
-    values = ["cmtr-sdlada1n-private-instance"]
+    name   = var.tag_name_filter
+    values = [var.private_ec2_name]
   }
 
   filter {

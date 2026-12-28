@@ -3,7 +3,39 @@ variable "allowed_ip_range" {
   type        = list(string)
 }
 
-variable "tag_name" {
-  description = "Project tag name"
+variable "project_prefix" {
+  description = "Prefix used to name project resources"
+  type        = string
+}
+
+variable "ssh_sg_name" {
+  description = "Name of the SSH security group"
+  type        = string
+}
+
+variable "public_http_sg_name" {
+  description = "Name of the public HTTP security group"
+  type        = string
+}
+variable "private_http_sg_name" {
+  description = "Name of theprivate HTTP security group"
+  type        = string
+}
+
+variable "tag_name_filter" {
+  description = "EC2 filter key for Name tag lookups"
+  type        = string
+}
+
+variable "instance_state_filter" {
+  description = "EC2 filter key for instance state lookups"
+  type        = string
+}
+variable "public_ec2_name" {
+  description = "Public EC2 name"
+  type        = string
+}
+variable "private_ec2_name" {
+  description = "Private EC2 name"
   type        = string
 }
