@@ -29,10 +29,22 @@ variable "ec2_tags" {
   type        = map(string)
 }
 
-variable "ami_filters" {
-  description = "List of filters for AMI lookup"
-  type = list(object({
-    filter_n = string
-    filter_v = list(string)
-  }))
+variable "ami_name_filter" {
+  description = "AMI filter key for name lookups"
+  type        = string
+}
+
+variable "ami_name_pattern" {
+  description = "AMI name pattern to search for"
+  type        = string
+}
+
+variable "ami_virtualization_filter" {
+  description = "AMI filter key for virtualization type lookups"
+  type        = string
+}
+
+variable "ami_virtualization_type" {
+  description = "AMI virtualization type"
+  type        = string
 }

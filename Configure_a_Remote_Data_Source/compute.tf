@@ -2,13 +2,14 @@ data "aws_ami" "al2023" {
   most_recent = true
   owners      = ["amazon"]
 
-  dynamic "filter" {
-    for_each = var.ami_filters
+  filter {
+    name   = var.ami_name_filter
+    values = [var.ami_name_pattern]
+  }
 
-    content {
-      name   = filter.value.n
-      values = filter.value.v
-    }
+  filter {
+    name   = var.ami_virtualization_filter
+    values = [var.ami_virtualization_type]
   }
 }
 

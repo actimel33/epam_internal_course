@@ -9,14 +9,8 @@ ec2_tags = {
   Project   = "cmtr-sdlada1n"
 }
 
-ami_filters = [
-  {
-    n = "name"
-    v = ["al2023-ami-2023.*-x86_64"]
-  },
-  {
-    n = "virtualization-type"
-    v = ["hvm"]
-  }
-]
+ami_name_filter           = "name"
+ami_name_pattern          = "al2023-ami-2023.*-x86_64"
+ami_virtualization_filter = "virtualization-type"
+ami_virtualization_type   = "hvm"
 
