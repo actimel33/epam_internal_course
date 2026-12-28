@@ -39,3 +39,11 @@ variable "private_ec2_name" {
   description = "Private EC2 name"
   type        = string
 }
+variable "instance_state_name" {
+  description = "EC2 state name"
+  type        = string
+}
+variable "vpc_name" {
+  description = "VPC name"
+  type        = string
+}

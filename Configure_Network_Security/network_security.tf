@@ -1,7 +1,7 @@
 data "aws_vpc" "selected" {
   filter {
     name   = var.tag_name_filter
-    values = ["cmtr-sdlada1n-vpc"]
+    values = [var.vpc_name]
   }
 }
 
@@ -109,7 +109,7 @@ data "aws_instance" "public" {
   }
 
   filter {
-    name   = "instance-state-name"
+    name   = var.instance_state_name
     values = ["running", "stopped"]
   }
 }
@@ -131,7 +131,7 @@ data "aws_instance" "private" {
   }
 
   filter {
-    name   = "instance-state-name"
+    name   = var.instance_state_name
     values = ["running", "stopped"]
   }
 }
