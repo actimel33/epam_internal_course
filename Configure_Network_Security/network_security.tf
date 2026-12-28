@@ -35,7 +35,7 @@ resource "aws_security_group" "ssh_sg" {
   }
 
   tags = {
-    Project = "cmtr-sdlada1n"
+    Project = var.tag_name
   }
 }
 
@@ -69,7 +69,7 @@ resource "aws_security_group" "public_http_sg" {
   }
 
   tags = {
-    Project = "cmtr-sdlada1n"
+    Project = var.tag_name
   }
 }
 
@@ -79,7 +79,7 @@ resource "aws_security_group" "private_http_sg" {
   vpc_id      = data.aws_vpc.selected.id
 
   tags = {
-    Project = "cmtr-sdlada1n"
+    Project = var.tag_name
   }
 }
 
