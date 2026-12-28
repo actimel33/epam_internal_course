@@ -6,8 +6,8 @@ data "aws_ami" "al2023" {
     for_each = var.ami_filters
 
     content {
-      name   = filter.value.filter_n
-      values = filter.value.filter_v
+      name   = filter.value.n
+      values = filter.value.v
     }
   }
 }

@@ -11,12 +11,12 @@ ec2_tags = {
 
 ami_filters = [
   {
-    filter_name   = "name"
-    filter_values = ["al2023-ami-2023.*-x86_64"]
+    n = "name"
+    v = ["al2023-ami-2023.*-x86_64"]
   },
   {
-    filter_n = "virtualization-type"
-    filter_v = ["hvm"]
+    n = "virtualization-type"
+    v = ["hvm"]
   }
 ]
 
