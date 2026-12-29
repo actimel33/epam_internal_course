@@ -65,6 +65,16 @@ variable "subnet_vpc_filter" {
   type        = string
 }
 
+variable "subnet_cidr_filter" {
+  description = "Subnet filter key for CIDR block lookups"
+  type        = string
+}
+
+variable "public_subnet_cidrs" {
+  description = "CIDR blocks of the public subnets for the ALB and the ASG"
+  type        = list(string)
+}
+
 variable "ami_name_filter" {
   description = "AMI filter key for name lookups"
   type        = string

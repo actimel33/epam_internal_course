@@ -5,10 +5,15 @@ data "aws_vpc" "default" {
   }
 }
 
-data "aws_subnets" "default" {
+data "aws_subnets" "public" {
   filter {
     name   = var.subnet_vpc_filter
     values = [data.aws_vpc.default.id]
+  }
+
+  filter {
+    name   = var.subnet_cidr_filter
+    values = var.public_subnet_cidrs
   }
 }
 
@@ -45,7 +50,8 @@ resource "aws_launch_template" "launch_template" {
   key_name      = var.key_name
 
   network_interfaces {
-    delete_on_termination = true
+    delete_on_termination       = true
+    associate_public_ip_address = true
     security_groups = [
       data.aws_security_group.ec2_sg.id,
       data.aws_security_group.http_sg.id,
@@ -89,7 +95,7 @@ resource "aws_autoscaling_group" "as_group" {
   desired_capacity    = 2
   min_size            = 1
   max_size            = 2
-  vpc_zone_identifier = data.aws_subnets.default.ids
+  vpc_zone_identifier = data.aws_subnets.public.ids
 
   launch_template {
     id      = aws_launch_template.launch_template.id
@@ -126,7 +132,7 @@ resource "aws_lb" "alb" {
   internal           = false
   load_balancer_type = "application"
   security_groups    = [data.aws_security_group.lb_sg.id]
-  subnets            = data.aws_subnets.default.ids
+  subnets            = data.aws_subnets.public.ids
 
   tags = var.required_tags
 }
@@ -145,10 +151,13 @@ resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.alb.arn
   port              = 80
   protocol          = "HTTP"
+
   default_action {
     type             = "forward"
     target_group_arn = aws_lb_target_group.target_group.arn
   }
+
+  tags = var.required_tags
 }
 
 resource "aws_autoscaling_attachment" "attachment" {
