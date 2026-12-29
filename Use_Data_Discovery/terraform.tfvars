@@ -3,6 +3,7 @@ project_id          = "cmtr-sdlada1n"
 public_subnet_name  = "cmtr-sdlada1n-public-subnet-1"
 security_group_name = "cmtr-sdlada1n-sg"
 vpc_name            = "cmtr-sdlada1n-vpc"
+tag_name_filter     = "tag:Name"
 
 ami_name_filter           = "name"
 ami_name_pattern          = "al2023-ami-2023.*-x86_64"

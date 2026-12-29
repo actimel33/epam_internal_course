@@ -1,20 +1,24 @@
 data "aws_vpc" "vpc" {
   filter {
-    name   = "tag:Name"
+    name   = var.tag_name_filter
     values = [var.vpc_name]
   }
 }
 
 data "aws_subnet" "subnet" {
+  vpc_id = data.aws_vpc.vpc.id
+
   filter {
-    name   = "tag:Name"
+    name   = var.tag_name_filter
     values = [var.public_subnet_name]
   }
 }
 
 data "aws_security_group" "sg" {
+  vpc_id = data.aws_vpc.vpc.id
+
   filter {
-    name   = "tag:Name"
+    name   = var.tag_name_filter
     values = [var.security_group_name]
   }
 }
