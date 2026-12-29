@@ -36,9 +36,32 @@ variable "aws_lb_target_group_name" {
   description = "Application Load Balancer target group name"
   type        = string
 }
+variable "aws_lb_security_group_name" {
+  description = "Application Load Balancer security group name"
+  type        = string
+}
+
+variable "ec2_security_group_name" {
+  description = "EC2 instances SSH security group name"
+  type        = string
+}
+
+variable "http_security_group_name" {
+  description = "EC2 instances HTTP security group name"
+  type        = string
+}
 
 variable "vpc_name_filter" {
   description = "VPC filter key for name lookups"
+  type        = string
+}
+variable "vpc_key_filter" {
+  description = "VPC filter key for name lookups"
+  type        = string
+}
+
+variable "subnet_vpc_filter" {
+  description = "Subnet filter key for VPC ID lookups"
   type        = string
 }
 

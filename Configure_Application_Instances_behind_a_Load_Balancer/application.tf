@@ -1,10 +1,13 @@
 data "aws_vpc" "default" {
-  default = true
+  filter {
+    name   = var.vpc_name_filter
+    values = [var.vpc_key_filter]
+  }
 }
 
 data "aws_subnets" "default" {
   filter {
-    name   = var.vpc_name_filter
+    name   = var.subnet_vpc_filter
     values = [data.aws_vpc.default.id]
   }
 }
@@ -24,17 +27,29 @@ data "aws_ami" "al2023" {
   }
 }
 
+data "aws_security_group" "ec2_sg" {
+  name   = var.ec2_security_group_name
+  vpc_id = data.aws_vpc.default.id
+}
+
+data "aws_security_group" "http_sg" {
+  name   = var.http_security_group_name
+  vpc_id = data.aws_vpc.default.id
+}
+
 resource "aws_launch_template" "launch_template" {
   name          = var.launch_template_name
   description   = "Launch template cmtr-sdlada1n-template"
   image_id      = data.aws_ami.al2023.id
   instance_type = var.ec2_type
-
-  security_group_names = ["cmtr-sdlada1n-ec2_sg", "cmtr-sdlada1n-http_sg"]
-  key_name             = var.key_name
+  key_name      = var.key_name
 
   network_interfaces {
     delete_on_termination = true
+    security_groups = [
+      data.aws_security_group.ec2_sg.id,
+      data.aws_security_group.http_sg.id,
+    ]
   }
 
   iam_instance_profile {
@@ -53,14 +68,14 @@ resource "aws_launch_template" "launch_template" {
 
     systemctl enable --now httpd
 
-    TOKEN=$(curl -sS -X PUT "http://169.254.169" \
+    TOKEN=$(curl -sS -X PUT "http://169.254.169.254/latest/api/token" \
       -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
 
     INSTANCE_ID=$(curl -sS -H "X-aws-ec2-metadata-token: $TOKEN" \
-      "http://169.254.169")
+      "http://169.254.169.254/latest/meta-data/instance-id")
 
     PRIVATE_IP=$(curl -sS -H "X-aws-ec2-metadata-token: $TOKEN" \
-      "http://169.254.169")
+      "http://169.254.169.254/latest/meta-data/local-ipv4")
 
     echo "This message was generated on instance $INSTANCE_ID with the following IP: $PRIVATE_IP" > /var/www/html/index.html
   EOF
@@ -102,7 +117,7 @@ resource "aws_autoscaling_group" "as_group" {
 }
 
 data "aws_security_group" "lb_sg" {
-  name   = "cmtr-sdlada1n-sglb"
+  name   = var.aws_lb_security_group_name
   vpc_id = data.aws_vpc.default.id
 }
 
