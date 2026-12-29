@@ -1,0 +1,63 @@
+variable "ec2_type" {
+  description = "Instance Type"
+  default     = "t3.micro"
+  type        = string
+}
+
+variable "required_tags" {
+  description = "Required resources tags"
+  type        = map(string)
+}
+
+variable "launch_template_name" {
+  description = "Launch Template name"
+  type        = string
+}
+
+variable "key_name" {
+  description = "Key pair name"
+  type        = string
+}
+
+variable "iam_ec2_profile" {
+  description = "IAM instance profile"
+  type        = string
+}
+
+variable "asg_name" {
+  description = "Auto Scaling Group that uses the Launch Template"
+  type        = string
+}
+variable "alb_name" {
+  description = "Application Load Balancer name"
+  type        = string
+}
+variable "aws_lb_target_group_name" {
+  description = "Application Load Balancer target group name"
+  type        = string
+}
+
+variable "vpc_name_filter" {
+  description = "VPC filter key for name lookups"
+  type        = string
+}
+
+variable "ami_name_filter" {
+  description = "AMI filter key for name lookups"
+  type        = string
+}
+
+variable "ami_name_pattern" {
+  description = "AMI name pattern to search for"
+  type        = string
+}
+
+variable "ami_virtualization_filter" {
+  description = "AMI filter key for virtualization type lookups"
+  type        = string
+}
+
+variable "ami_virtualization_type" {
+  description = "AMI virtualization type"
+  type        = string
+}
